@@ -1,0 +1,59 @@
+\section{Notation and preliminaries}\label{sec:prelim}
+
+\subsection{Characters and divisor sums}
+For a Dirichlet character $\chi$, $h_\chi=1*\chi$ is multiplicative with Dirichlet series
+$\sum h_\chi(n)n^{-s}=\zeta(s)L(s,\chi)$. For an odd prime $d$ we write $\chi_d=\leg{\cdot}{d}$, so $h_d=h_{\chi_d}$, and we
+put $C_{d,\ell}=C_{\chi_d,\ell}$. In particular $C=C_{11,2}$. A prime $\ell\ne d$ is \emph{inert} (in
+$\Q(\sqrt{-d})$, $d\equiv3\pmod4$) when $\chi_d(\ell)=\leg\ell d=-1$; since $\chi_{11}(2)=-1$, the prime $2$ is inert for $d=11$. For a
+prime $p$, $v_p(n)$ is the exponent of $p$ in $n$.
+
+\subsection{Binary forms and theta series}
+For a prime $d\equiv3\pmod4$ let
+\[
+  Q_d(x,y)=x^2+xy+\tfrac{d+1}4y^2,\qquad r_d(n)=\#\{(x,y)\in\Z^2:Q_d(x,y)=n\},
+\]
+\[
+  \Theta_d(\tau)=\sum_{x,y\in\Z}q^{Q_d(x,y)}=\sum_{n\ge0}r_d(n)q^n,
+\]
+with $q=e^{2\pi i\tau}$, $\tau$ in the upper half-plane. $Q_d$ is the principal form of discriminant $-d$. By the classical theta
+transformation law, $\Theta_d\in M_1(\G d,\chi_d)$ \cite{Miyake,Cox}. If $d>3$ and the class number $h(-d)$ is $1$, then
+every integral ideal of $\Z[\omega]$ is principal, there are $h_d(n)$ ideals of norm $n$ (because
+$\zeta_K=\zeta\cdot L(\cdot,\chi_d)$), and each has exactly two generators. Hence
+\begin{equation}\label{eq:theta}
+  r_d(n)=2h_d(n)\quad(n\ge1),\qquad \Theta_d=1+2\sum_{n\ge1}h_d(n)q^n\qquad(d>3,\ h(-d)=1).
+\end{equation}
+This applies to $d=7,11,19,43,67,163$. For $d=3$ there are six units and $r_3(n)=6h_3(n)$.
+
+\subsection{Eisenstein series}
+Let $E_2(\tau)=1-24\sum_{n\ge1}\sigma(n)q^n$. It is quasimodular, but for every integer $N>1$ the combination
+$E_2(\tau)-NE_2(N\tau)$ is a holomorphic modular form of weight $2$ on $\G N$. For distinct primes $d,\ell$ put
+\begin{equation}\label{eq:Edl}
+  M_{d,\ell}=(\ell-1)(d+1),\qquad
+  A_{d,\ell}(n)=\sigma(n)-\ell\sigma\bigl(\tfrac n\ell\bigr)+d\sigma\bigl(\tfrac nd\bigr)-d\ell\sigma\bigl(\tfrac n{d\ell}\bigr),
+\end{equation}
+\begin{equation}\label{eq:Edl2}
+  \Eis_{d,\ell}(\tau)=\frac{-E_2(\tau)+\ell E_2(\ell\tau)-dE_2(d\tau)+d\ell E_2(d\ell\tau)}{M_{d,\ell}}
+  =1+\frac{24}{M_{d,\ell}}\sum_{n\ge1}A_{d,\ell}(n)q^n .
+\end{equation}
+Then $\Eis_{d,\ell}\in M_2(\G{d\ell})$, and $\sum_nA_{d,\ell}(n)n^{-s}=(1-\ell^{1-s})(1+d^{1-s})\zeta(s)\zeta(s-1)$. For $(d,\ell)=(11,2)$ one has
+$M_{11,2}=12$ and $A_{11,2}=D$.
+
+\subsection{Facts from the theory of modular forms}
+We use the following standard results.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F:sturm} \emph{Sturm's theorem} \cite{Sturm}. If $f,g\in M_k(\G N)$ have rational coefficients that agree
+  through $q^{B}$ with $B=\lfloor\frac k{12}[\SL:\G N]\rfloor$, then $f=g$. Here $[\SL:\G N]=N\prod_{p\mid N}(1+\frac1p)$.
+  For $k=2$ the bounds at levels $22,21,38,57,86$ are $6,5,10,13,22$.
+\item\label{F:new} \emph{Newforms.} Let $f=\sum a_f(n)q^n$ be a normalized newform of weight $2$, trivial character and level
+  $N$. If $\ell\,\|\,N$, then $a_f(\ell)=-w_\ell$, where $w_\ell\in\{\pm1\}$ is the Atkin--Lehner eigenvalue. If $p\nmid N$,
+  then $|a_f(p)|\le2\sqrt p$ (Deligne), and $a_f(p^{r})=p^{r/2}U_r(\cos\theta_p)$, where $a_f(p)=2\sqrt p\cos\theta_p$ and $U_r$ is
+  the Chebyshev polynomial of the second kind.
+\item\label{F:ST} \emph{Sato--Tate} \cite{BLGG}. If $f$ is a non-CM newform as in \ref{F:new}, the angles $\theta_p$
+  ($p\nmid N$) are equidistributed on $[0,\pi]$ with respect to $d\mu_{\mathrm{ST}}=\frac2\pi\sin^2\theta\,d\theta$.
+\item\label{F:RS} \emph{Rankin--Selberg} \cite{GillespieJi}. If $f_i,f_j$ are normalized cuspidal eigenforms with real
+  coefficients and distinct good-prime eigensystems, and $\lambda(p)=a(p)/\sqrt p$, then
+  $\frac1{\pi(x)}\sum_{p\le x}\lambda_i(p)\to0$ and $\frac1{\pi(x)}\sum_{p\le x}\lambda_i(p)\lambda_j(p)\to\delta_{ij}$.
+\item\label{F:SD} \emph{Selberg--Delange} \cite{Tenenbaum}. If $f\ge0$ and $\sum f(n)n^{-s}=\zeta(s)^z\mathcal G(s)$ with $\mathcal G$
+  holomorphic and nonzero in a neighbourhood of $\Re s\ge1$, then
+  $\sum_{n\le x}f(n)\sim\frac{\mathcal G(1)}{\Gamma(z)}x(\log x)^{z-1}$.
+\end{enumerate}

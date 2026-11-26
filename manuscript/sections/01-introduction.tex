@@ -1,0 +1,98 @@
+\section{Introduction}\label{sec:intro}
+
+For an odd prime $d$ and $n\ge1$ put
+\[
+  h_d(n)=\sum_{r\mid n}\leg rd,
+\]
+where $\leg rd$ is the Legendre symbol. Yathirajsharma and Srinivas \cite{YS} considered $h_{11}$ and proved, for
+every prime $p\ne2,11$,
+\begin{equation}\label{eq:YS}
+  \sum_{j=1}^{(p-1)/2}h_{11}(j)\,h_{11}(p-2j)=\frac12\Bigl(p-\leg p{11}\Bigr).
+\end{equation}
+They derived \eqref{eq:YS} from Ramanujan's modular equations of level $11$ and remarked that an analytic or purely
+number-theoretic proof was missing. We show that \eqref{eq:YS} is the prime case of a considerably more rigid
+structure.
+
+Throughout, $\sigma(n)=\sum_{r\mid n}r$, and $\sigma(x)=h_d(x)=0$ whenever $x$ is not a positive integer. Thus
+indicator functions such as $\mathbf 1_{2\mid n}$ can usually be omitted.
+
+\subsection{The level-11 identity}
+Write $h=h_{11}$ and define
+\begin{align}
+  C(n)&=\sum_{\substack{j\ge1\\2j<n}}h(j)\,h(n-2j),\label{eq:CDH}\\
+  D(n)&=\sigma(n)-2\sigma\bigl(\tfrac n2\bigr)+11\sigma\bigl(\tfrac n{11}\bigr)-22\sigma\bigl(\tfrac n{22}\bigr),\notag\\
+  H(n)&=h(n)+h\bigl(\tfrac n2\bigr).\notag
+\end{align}
+
+\begin{theorem}[All-integer identity]\label{thm:all}
+For every $n\ge1$,
+\begin{equation}\label{eq:all}
+\begin{split}
+  2C(n)=D(n)-H(n)=\sigma(n)&-2\sigma\bigl(\tfrac n2\bigr)+11\sigma\bigl(\tfrac n{11}\bigr)-22\sigma\bigl(\tfrac n{22}\bigr)\\
+  &-h(n)-h\bigl(\tfrac n2\bigr).
+\end{split}
+\end{equation}
+In particular \eqref{eq:YS} holds: $C(p)=\frac12\bigl(p-\leg p{11}\bigr)$ for every prime $p\ne2,11$.
+\end{theorem}
+
+Both $D$ and $H$ are multiplicative (\cref{prop:DH}), and \eqref{eq:all} reads $H+2C=D$.
+
+\begin{theorem}[Hidden multiplicativity]\label{thm:mult}
+If $\gcd(m,n)=1$, then
+\begin{equation}\label{eq:mult}
+  C(mn)=H(m)C(n)+H(n)C(m)+2C(m)C(n).
+\end{equation}
+Moreover $C(n)=0$ if and only if $n$ is a power of $2$.
+\end{theorem}
+
+A closed formula for $C(n)$ in terms of the factorization of $n$ is given in \cref{thm:factor}.
+
+\subsection{Inert-prime invariance}
+The second theme does not depend on the modulus $11$. For a Dirichlet character $\chi$ and a prime $\ell$ put
+\begin{equation}\label{eq:Cchi}
+  h_\chi(n)=\sum_{r\mid n}\chi(r),\qquad C_{\chi,\ell}(n)=\sum_{\substack{j\ge1\\ \ell j<n}}h_\chi(j)\,h_\chi(n-\ell j).
+\end{equation}
+Thus $C=C_{\chi_{11},2}$ with $\chi_{11}=\leg{\cdot}{11}$.
+
+\begin{theorem}[Inert-prime invariance]\label{thm:inert}
+Let $\chi$ be a Dirichlet character and $\ell$ a prime with $\chi(\ell)=-1$. Then
+\[
+  C_{\chi,\ell}(\ell^rn)=C_{\chi,\ell}(n)\qquad(n\ge1,\ r\ge0).
+\]
+\end{theorem}
+
+\subsection{A quaternionic family}
+For quadratic characters, \cref{thm:inert} has a quaternionic companion. Let $d\equiv3\pmod4$ be prime, let $\ell$ be a
+prime with $\leg\ell d=-1$, let $K=\Q(\sqrt{-d})$, $\omega=(1+\sqrt{-d})/2$ and $a=(d+1)/4$. Consider
+\[
+  B_{d,\ell}=K\oplus KJ,\quad J^2=-\ell,\quad J\alpha=\bar\alpha J,\qquad \Ord_{d,\ell}=\Z[\omega]\oplus\Z[\omega]J .
+\]
+The reduced norm on $\Ord_{d,\ell}$ is the quaternary form $x^2+xy+ay^2+\ell(u^2+uv+av^2)$. We prove that $\Ord_{d,\ell}$
+is an Eichler order of level $d$ in the definite quaternion algebra of discriminant $\ell$, with mass
+$(\ell-1)(d+1)/12$ (\cref{prop:eichler}). The Eisenstein projection of its norm theta series is explicit
+(\cref{prop:eisproj}).
+
+\begin{theorem}[Pure-Eisenstein classification]\label{thm:classif}
+In this family the norm theta series of $\Ord_{d,\ell}$ equals its Eisenstein projection if and only if
+$(d,\ell)=(3,2)$ or $(11,2)$. For these two pairs the order has exactly one right ideal class.
+\end{theorem}
+
+Thus the simplicity of \eqref{eq:YS} is not accidental: $(11,2)$ is one of only two one-class members of the family.
+
+\subsection{Statistics and fluctuations}
+The defect from the multiplicative part is $\Delta(n)=D(n)/2-C(n)=H(n)/2$. It is supported on the integers whose odd
+part is represented by $x^2+xy+3y^2$, so it is nonzero on a set of density zero (\cref{thm:support}). Its moments nevertheless
+grow; for instance $\sum_{n\le x}\Delta(n)^2\sim\frac3{16}x\log x$ (\cref{prop:second}).
+
+For the other members of the family the cuspidal obstruction is nonzero, $U_\ell$-invariant and $\ell$-new
+(\cref{prop:new}). When it is a multiple $\kappa f$ of one non-CM newform, the normalized error of the convolution
+at a good prime $p$ is $\frac\kappa4a_f(p)/\sqrt p$. The Sato--Tate theorem then gives a scaled semicircular law
+(\cref{thm:ST}). For several eigenforms, Rankin--Selberg theory gives the exact prime variance (\cref{thm:RS}). We work
+out $(d,\ell)=(7,3)$, $(19,2)$, $(19,3)$ and $(43,2)$; the last involves a Galois orbit over $\Q(\sqrt5)$
+(\cref{tab:examples}).
+
+\subsection*{Organization}
+\Cref{sec:prelim} fixes notation. \Cref{sec:inert} proves \cref{thm:inert}, \cref{sec:theta} proves the theta
+identity and \cref{thm:all}, and \cref{sec:mult} proves \cref{thm:mult} and the factorization formula.
+\Cref{sec:stats} studies the defect, \cref{sec:quaternion} the quaternionic family, and \cref{sec:fluct} the
+prime fluctuations. \Cref{sec:related} discusses earlier work and \cref{sec:computations} the computations.

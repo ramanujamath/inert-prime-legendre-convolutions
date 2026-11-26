@@ -1,0 +1,87 @@
+\section{The quaternionic inert-prime family}\label{sec:quaternion}
+
+Throughout this section $d\equiv3\pmod4$ is prime and $\ell$ is a prime with $\leg\ell d=-1$. The field $K$, the
+elements $\omega,a$, the algebra $B_{d,\ell}$ and the order $\Ord_{d,\ell}$ are as in \cref{sec:intro}. For $\alpha=x+y\omega$ and $\beta=u+v\omega$,
+\begin{equation}\label{eq:nrd}
+  \nrd(\alpha+\beta J)=\Nm(\alpha)+\ell\,\Nm(\beta)=x^2+xy+ay^2+\ell(u^2+uv+av^2).
+\end{equation}
+Hence the norm theta series of $\Ord_{d,\ell}$ is
+$\Phi_{d,\ell}(\tau)=\sum_{\gamma\in\Ord_{d,\ell}}q^{\nrd(\gamma)}=\Theta_d(\tau)\Theta_d(\ell\tau)\in M_2(\G{d\ell})$.
+
+\begin{proposition}\label{prop:eichler}
+$\Ord_{d,\ell}$ is an Eichler order of level $d$ in the definite quaternion algebra $B_{d,\ell}$ of discriminant $\ell$, and
+\[
+  \mass(\Ord_{d,\ell})=\sum_{[I]}\frac1{w_I}=\frac{(\ell-1)(d+1)}{12},\qquad w_I=[\Ord_L(I)^\times:\{\pm1\}],
+\]
+the sum running over the right ideal classes.
+\end{proposition}
+
+\begin{proof}
+In the basis $1,\omega,J,\omega J$ the Gram matrix of $(x,y)\mapsto\trd(xy)$ is block diagonal with blocks
+$\left(\begin{smallmatrix}2&1\\1&(1-d)/2\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}-2\ell&-\ell\\-\ell&-2a\ell\end{smallmatrix}\right)$.
+Their determinants are $-d$ and $d\ell^2$, so the reduced discriminant is $d\ell$.
+
+$B_{d,\ell}$ is the quaternion algebra $(-d,-\ell)_\Q$. At $\ell$, $K_\ell/\Q_\ell$ is unramified and $-\ell$ has odd valuation, so
+it is not a norm and $B_{d,\ell}$ ramifies at $\ell$. At $d$, the unit $-\ell$ is a norm because
+$\leg{-\ell}d=\leg{-1}d\leg\ell d=1$, so $B_{d,\ell}$ splits at $d$. At $p\nmid2d\ell$ the extension is unramified or split and $-\ell$ is a
+unit, so $B_{d,\ell}$ splits. It is ramified at $\infty$ since $-d,-\ell<0$. By Hilbert reciprocity it also splits at $2$
+when $\ell\ne2$. Hence the discriminant of $B_{d,\ell}$ is $\ell$.
+
+Since $d\ell$ is squarefree, $\Ord_{d,\ell}$ is hereditary, hence Eichler, of level $d\ell/\ell=d$
+\cite[Lemma~23.3.18, \S23.4]{Voight}. The Eichler mass formula \cite[Thm.~25.3.18]{Voight} gives
+$\mass=\frac1{12}(\ell-1)(d+1)$.
+\end{proof}
+
+\begin{proposition}[Eisenstein projection]\label{prop:eisproj}
+For every right ideal class, the Eisenstein projection of the theta series of the corresponding left order is
+$\Eis_{d,\ell}$ from \eqref{eq:Edl2}. In particular $G_{d,\ell}=\Phi_{d,\ell}-\Eis_{d,\ell}$ is a cusp form in $S_2(\G{d\ell})$.
+\end{proposition}
+
+\begin{proof}
+Let $I_1,\dots,I_H$ represent the right ideal classes and let $T(n)$ be the Brandt matrices in the normalization of
+\cite[\S41.1]{Voight}. They are self-adjoint for $\langle x,y\rangle=\sum_ix_iy_i/w_i$, and the constant vector
+$\mathbf e=(1,\dots,1)$ is an eigenvector with $\langle\mathbf e,\mathbf e\rangle=\mass(\Ord_{d,\ell})$. Its eigenvalue under $T(n)$ is the
+number of integral locally principal subideals of reduced norm $n$ of a fixed ideal, and the local counts
+\cite[Ch.~26]{Voight} are
+\[
+  \sum_{r\ge0}A(p^r)X^r=\begin{cases}((1-X)(1-pX))^{-1},&p\nmid d\ell,\\(1-X)^{-1},&p=\ell,\\(1+dX)((1-X)(1-dX))^{-1},&p=d,\end{cases}
+\]
+so this eigenvalue is $A_{d,\ell}(n)$. The theta series of the $i$-th left order is $\Theta_i=2w_i\sum_nT(n)_{ii}q^n$
+\cite[\S41.1]{Voight}. The projection of the $i$-th coordinate vector to $\C\mathbf e$ is $\mathbf e/(w_i\mass)$, so the
+Eisenstein part of $T(n)_{ii}$ is $A_{d,\ell}(n)/(w_i\mass)$ and that of $\Theta_i$ is
+$2A_{d,\ell}(n)/\mass=24A_{d,\ell}(n)/M_{d,\ell}$. The orthogonal complement of $\mathbf e$ maps to cusp forms
+\cite[\S41.4]{Voight}.
+\end{proof}
+
+\begin{proposition}[$\ell$-newness]\label{prop:new}
+$G_{d,\ell}|U_\ell=G_{d,\ell}$, and $G_{d,\ell}$ has no component that is old at $\ell$. Every newform constituent $f$ of $G_{d,\ell}$ has
+$a_f(\ell)=1$, hence Atkin--Lehner eigenvalue $w_\ell=-1$.
+\end{proposition}
+
+\begin{proof}
+If $\Nm(A)+\ell\Nm(B)=\ell n$ with $A,B\in\Z[\omega]$, then $\ell\mid\Nm(A)$. Since $\ell$ is inert, $\Z[\omega]/\ell\cong\F_{\ell^2}$ is a
+field, so $A=\ell A_1$. The maps $(A,B)\mapsto(B,-A_1)$ and $(\alpha,\beta)\mapsto(-\ell\beta,\alpha)$ are inverse bijections between
+representations of $\ell n$ and of $n$ by \eqref{eq:nrd}. Hence $\Phi_{d,\ell}|U_\ell=\Phi_{d,\ell}$. Also $A_{d,\ell}(\ell n)=A_{d,\ell}(n)$,
+because the local factor at $\ell$ is $(1-X)^{-1}$, so $\Eis_{d,\ell}|U_\ell=\Eis_{d,\ell}$.
+
+An $\ell$-old constituent would come from a newform $f$ of level dividing $d$. On the span of $f(\tau)$ and $f(\ell\tau)$,
+$U_\ell$ has characteristic polynomial $X^2-a_f(\ell)X+\ell$, and the eigenvalue $1$ would force $a_f(\ell)=\ell+1>2\sqrt\ell$,
+contradicting \ref{F:new}. (There are no cusp forms of weight $2$ and level $1$.) For an $\ell$-new constituent,
+$a_f(\ell)=-w_\ell$ by \ref{F:new}, and $U_\ell=1$ gives $w_\ell=-1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:classif}]
+Suppose $\Phi_{d,\ell}=\Eis_{d,\ell}$. The coefficient of $q$ in $\Phi_{d,\ell}$ is the number of elements of reduced norm $1$. Since
+$\ell\Nm(\beta)\ge\ell\ge2$ for $\beta\ne0$, these are the units of $\Z[\omega]$, so there are $2$ for $d>3$ and $6$ for $d=3$. The
+coefficient of $q$ in $\Eis_{d,\ell}$ is $24/M_{d,\ell}$. For $d>3$ we get $(\ell-1)(d+1)=12$, whose only solution with $d\equiv3\pmod4$
+prime and $\ell$ inert is $(11,2)$. For $d=3$ we get $6=24/(4(\ell-1))$, so $\ell=2$.
+
+Conversely, for $(11,2)$ the mass is $1$ and the principal class has $w=1$, so it already contributes $1$. For $(3,2)$ the
+mass is $\frac13$ and the principal class has $w=|\Z[\omega]^\times|/2=3$. In both cases there is a single class, so the
+Brandt module is spanned by $\mathbf e$ and $\Phi_{d,\ell}=\Eis_{d,\ell}$.
+\end{proof}
+
+\begin{corollary}\label{cor:onecl}
+For $(d,\ell)=(11,2)$, \cref{prop:eisproj} is exactly \cref{thm:theta}. So \eqref{eq:thetaid} has both a Sturm proof and a
+one-class quaternionic explanation.
+\end{corollary}

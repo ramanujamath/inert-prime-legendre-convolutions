@@ -1,0 +1,56 @@
+\section{Hidden multiplicativity and the factorization formula}\label{sec:mult}
+
+\begin{proposition}\label{prop:DH}
+$D$ and $H$ are multiplicative, with
+\[
+  \sum_{n\ge1}\frac{D(n)}{n^s}=(1-2^{1-s})(1+11^{1-s})\zeta(s)\zeta(s-1),\qquad
+  \sum_{n\ge1}\frac{H(n)}{n^s}=(1+2^{-s})\zeta(s)L(s,\chi_{11}).
+\]
+Moreover $H(n)=h(n/2^{v_2(n)})$.
+\end{proposition}
+
+\begin{proof}
+The first series follows from $\sum\sigma(n)n^{-s}=\zeta(s)\zeta(s-1)$. For $H$ write $n=2^am$ with $m$ odd. Since $\chi_{11}(2)=-1$,
+\cref{lem:inert} gives $h(2^{2r})=1$ and $h(2^{2r+1})=0$. Exactly one of $h(2^am)$ and $h(2^{a-1}m)$ equals $h(m)$ and the
+other is $0$ (for $a=0$ the second term is absent). Hence $H(n)=h(m)$, which is multiplicative, and the Dirichlet series
+follows.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:mult}]
+If $\gcd(m,n)=1$, then $H(mn)+2C(mn)=D(mn)=D(m)D(n)=(H(m)+2C(m))(H(n)+2C(n))$. Subtract $H(mn)=H(m)H(n)$ and divide by $2$.
+\end{proof}
+
+The local factors are as follows. For $p\ne2,11$ and $e\ge0$,
+\[
+  D(p^e)=\sigma(p^e),\qquad H(p^e)=h(p^e)=\sum_{j=0}^e\leg p{11}^j=
+  \begin{cases}e+1,&\leg p{11}=1,\\1,&\leg p{11}=-1,\ e\text{ even},\\0,&\leg p{11}=-1,\ e\text{ odd},\end{cases}
+\]
+while $D(2^e)=H(2^e)=1$, $D(11^e)=1+2(11+11^2+\dots+11^e)$ and $H(11^e)=1$.
+
+\begin{theorem}[Factorization formula]\label{thm:factor}
+Write $n=2^\alpha11^\beta\prod_{i=1}^sp_i^{e_i}$ with distinct primes $p_i\ne2,11$. Then
+\[
+  C(n)=\frac12\Biggl[\Bigl(1+2\sum_{j=1}^\beta11^j\Bigr)\prod_{i=1}^s\frac{p_i^{e_i+1}-1}{p_i-1}-\prod_{i=1}^sH(p_i^{e_i})\Biggr].
+\]
+In particular $C(n)$ does not depend on $\alpha=v_2(n)$.
+\end{theorem}
+
+\begin{proof}
+Apply $2C=D-H$ and the local factors above.
+\end{proof}
+
+\begin{corollary}\label{cor:pp}
+For $p\ne2,11$ and $r\ge0$, $C(p^r)=\frac12\bigl(\sigma(p^r)-H(p^r)\bigr)$. Moreover $C(11^r)=11+11^2+\dots+11^r$ and $C(2^r)=0$.
+\end{corollary}
+
+\begin{corollary}\label{cor:sqfree}
+If $n$ is odd, squarefree and prime to $11$, then
+$C(n)=\frac12\bigl(\prod_{p\mid n}(p+1)-\prod_{p\mid n}(1+\leg p{11})\bigr)$. If $\gcd(n,22)=1$ and some prime $p$ with $\leg p{11}=-1$
+divides $n$ to an odd power, then $C(n)=\sigma(n)/2$.
+\end{corollary}
+
+\begin{proof}[Proof of the zero set in \cref{thm:mult}]
+At $2$ both local factors equal $1$. At every odd prime power $p^e$ with $e\ge1$ we have $D(p^e)>H(p^e)\ge0$. Since all
+local factors of $D$ are positive, $D(n)=H(n)$ if and only if $n$ has no odd prime factor. As $2C=D-H$, $C(n)=0$ exactly
+when $n$ is a power of $2$.
+\end{proof}

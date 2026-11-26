@@ -1,0 +1,32 @@
+== prime fluctuations (Section 8) ==
+  [ok]   dim S_2(Gamma0(21)) = genus X_0(21) = 1
+  [ok]   dim S_2(Gamma0(38)) = genus X_0(38) = 4
+  [ok]   dim S_2(Gamma0(57)) = genus X_0(57) = 5
+  [ok]   dim S_2(Gamma0(86)) = genus X_0(86) = 10
+  [ok]   (7,3): G/kappa (kappa = 1/2) is integral with expansion [1, -1, 1, -1, -2]... as printed
+  [ok]   (7,3): G/kappa is a normalized Hecke eigenform (multiplicative, Hecke recurrences) through q^3000
+  [ok]   (7,3): C(p) = 6(p+1)/M - (1 + (p/d))/2 + (kappa/4) a_f(p) for all good p <= 1000000
+  [info] (7,3): primes <= 10^6: mean +0.0001, variance 0.01560 (limit 0.01562), positive share 0.498, max |X| 0.2498 <= 0.25
+  [ok]   (7,3): |X(p)| <= |kappa|/2 (Deligne bound) for all good p <= 10^6
+  [ok]   (7,3): variance kappa^2/16 = 1/64
+  [ok]   (19,2): G/kappa (kappa = 4/5) is integral with expansion [1, 1, -1, 1, -4, -1]... as printed
+  [ok]   (19,2): G/kappa is a normalized Hecke eigenform (multiplicative, Hecke recurrences) through q^3000
+  [ok]   (19,2): C(p) = 6(p+1)/M - (1 + (p/d))/2 + (kappa/4) a_f(p) for all good p <= 1000000
+  [info] (19,2): primes <= 10^6: mean +0.0001, variance 0.04005 (limit 0.04000), positive share 0.499, max |X| 0.3998 <= 0.4
+  [ok]   (19,2): |X(p)| <= |kappa|/2 (Deligne bound) for all good p <= 10^6
+  [ok]   (19,2): variance kappa^2/16 = 1/25
+  [ok]   (19,3): G = 16/15 f_b + 1/3 f_c (T(2)-eigenvalues -2 and 1)
+  [ok]   (19,3): f_b and f_c have the printed expansions through q^13
+  [ok]   (19,3): f_b and f_c are integral normalized Hecke eigenforms through q^5000
+  [ok]   (19,3): printed expansion of Theta19(t)Theta19(3t) - E_19,3
+  [ok]   (19,3): variance (kappa_b^2 + kappa_c^2)/16 = 281/3600
+  [ok]   (43,2): T(3) satisfies X^2 - (1)X - (1) on span(G, T3 G)
+  [ok]   (43,2): the T(3) eigenvalues generate Q(sqrt 5) (discriminant 5)
+  [ok]   (43,2): G = Tr(eta f) with eta = (4/11) gamma, gamma = (7+6 beta)/5
+  [ok]   (43,2): g = Tr(gamma f) has the printed expansion through q^22 (Sturm bound 22)
+  [ok]   (43,2): G = (4/11) g through q^2999
+  [ok]   (43,2): f has coefficients in Z[beta] and is multiplicative (normalized eigenform)
+  [ok]   (43,2): Tr gamma = 4, N gamma = 11/5, Tr gamma^2 = 58/5, variance 58/605
+  [ok]   Sturm bounds 5, 10, 13, 22 at levels 21, 38, 57, 86
+  [ok]   semicircle moments: E[cos^{2m}] = C_m / 4^m, hence E[X^{2m}] = C_m (kappa/4)^{2m}
+-- prime fluctuations (Section 8): 28 passed, 0 failed

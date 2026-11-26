@@ -1,0 +1,142 @@
+\section{Prime fluctuations: Sato--Tate and Rankin--Selberg}\label{sec:fluct}
+
+In this section $d>3$ is a prime with $d\equiv3\pmod4$ and class number $h(-d)=1$, that is,
+$d\in\{7,11,19,43,67,163\}$, and $\ell$ is inert. By
+\eqref{eq:theta}, the coefficient of $q^n$ in $\Phi_{d,\ell}=\Theta_d(\tau)\Theta_d(\ell\tau)$ is $2h_d(n)+2h_d(n/\ell)+4C_{d,\ell}(n)$. Comparing
+with $\Phi_{d,\ell}=\Eis_{d,\ell}+G_{d,\ell}$ at $n=p^r$ with $p\nmid d\ell$ gives, with $M=M_{d,\ell}$,
+\begin{equation}\label{eq:Cgeneral}
+  C_{d,\ell}(p^r)=\frac6M\sigma(p^r)-\frac12h_d(p^r)+\frac14\coef{p^r}G_{d,\ell}.
+\end{equation}
+For $r\ge1$ and $p\nmid d\ell$ define the normalized errors
+\[
+  X_{d,\ell,r}(p)=p^{-r/2}\Bigl(C_{d,\ell}(p^r)-\frac6M\sigma(p^r)+\frac12h_d(p^r)\Bigr),\qquad X_{d,\ell}(p)=X_{d,\ell,1}(p).
+\]
+So $X_{d,\ell,r}(p)=\frac14p^{-r/2}\coef{p^r}G_{d,\ell}$, and for $r=1$, $h_d(p)=1+\leg pd$.
+
+\subsection{One eigenform}
+\begin{theorem}\label{thm:ST}
+Suppose $G_{d,\ell}=\kappa f$ with $\kappa\ne0$ and $f=\sum a_f(n)q^n$ a normalized non-CM newform of weight $2$ and trivial
+character. Then for every prime $p\nmid d\ell$,
+\[
+  C_{d,\ell}(p)=\frac{6(p+1)}M-\frac12\Bigl(1+\leg pd\Bigr)+\frac\kappa4a_f(p),
+\]
+and the values $X_{d,\ell}(p)$ are equidistributed on $[-|\kappa|/2,|\kappa|/2]$ with density
+\[
+  \rho_\kappa(x)=\frac4{\pi|\kappa|}\sqrt{1-\frac{4x^2}{\kappa^2}} .
+\]
+In particular their mean over primes is $0$, their mean square is $\kappa^2/16$, all odd moments vanish, the $2m$-th
+moment is $C_m(\kappa/4)^{2m}$ with $C_m=\frac1{m+1}\binom{2m}m$, and $X_{d,\ell}(p)$ is positive, respectively negative, for a
+set of primes of relative density $\frac12$. More generally $X_{d,\ell,r}(p)=\frac\kappa4U_r(\cos\theta_p)$, so its limiting law is the
+push-forward of $\mu_{\mathrm{ST}}$ under $\theta\mapsto\frac\kappa4U_r(\cos\theta)$, and
+\[
+  \lim_{x\to\infty}\frac1{\pi(x)}\sum_{p\le x,\ p\nmid d\ell}X_{d,\ell,r}(p)X_{d,\ell,s}(p)=\frac{\kappa^2}{16}\delta_{r,s}.
+\]
+\end{theorem}
+
+\begin{proof}
+The formula for $C_{d,\ell}(p)$ is \eqref{eq:Cgeneral}. By \ref{F:new}, $X_{d,\ell,r}(p)=\frac\kappa4U_r(\cos\theta_p)$, and for $r=1$,
+$X_{d,\ell}(p)=\frac\kappa2\cos\theta_p$. By \ref{F:ST}, $\cos\theta_p$ has the semicircle law $\frac2\pi\sqrt{1-t^2}\,dt$ on $[-1,1]$,
+whose $2m$-th moment is $C_m/4^m$. The change of variables $x=\frac\kappa2t$ gives $\rho_\kappa$ and the moments. The
+orthogonality $\int_0^\pi U_r(\cos\theta)U_s(\cos\theta)\,d\mu_{\mathrm{ST}}=\delta_{r,s}$ gives the last formula.
+\end{proof}
+
+\begin{proposition}\label{prop:onefor}
+Let $f_{21}$ and $f_{38}$ be the normalized newforms with LMFDB labels \texttt{21.2.a.a} and \texttt{38.2.a.b} \cite{LMFDB}.
+Then
+\[
+  \Theta_7(\tau)\Theta_7(3\tau)=\Eis_{7,3}(\tau)+\tfrac12f_{21}(\tau),\qquad \Theta_{19}(\tau)\Theta_{19}(2\tau)=\Eis_{19,2}(\tau)+\tfrac45f_{38}(\tau).
+\]
+Consequently the normalized prime error has support $[-\frac14,\frac14]$ and variance $\frac1{64}$ for $(7,3)$, and support
+$[-\frac25,\frac25]$ and variance $\frac1{25}$ for $(19,2)$.
+\end{proposition}
+
+\begin{proof}
+The Sturm bounds are $5$ and $10$. Direct expansion gives
+\begin{align*}
+  G_{7,3}&=\tfrac12\bigl(q-q^2+q^3-q^4-2q^5\bigr)+O(q^6),\\
+  G_{19,2}&=\tfrac45\bigl(q+q^2-q^3+q^4-4q^5-q^6+3q^7+q^8-2q^9-4q^{10}\bigr)+O(q^{11}),
+\end{align*}
+which agree with $\frac12f_{21}$ and $\frac45f_{38}$ through the Sturm bounds. Both forms are non-CM, so \cref{thm:ST} applies with
+$M_{7,3}=16$, $\kappa=\frac12$ and $M_{19,2}=20$, $\kappa=\frac45$.
+\end{proof}
+
+\subsection{Several eigenforms}
+\begin{theorem}[Rankin--Selberg variance]\label{thm:RS}
+Suppose $G_{d,\ell}=\sum_{j=1}^R\kappa_jf_j$ with $\kappa_j\in\R$ and $f_j$ normalized cuspidal Hecke eigenforms of level dividing
+$d\ell$, with trivial character, real coefficients and pairwise distinct good-prime eigensystems. Then
+\begin{gather*}
+  X_{d,\ell}(p)=\frac14\sum_j\kappa_j\frac{a_{f_j}(p)}{\sqrt p},\\
+  \lim_{x\to\infty}\frac1{\pi(x)}\sum_{p\le x,\ p\nmid d\ell}X_{d,\ell}(p)=0,\qquad
+  \lim_{x\to\infty}\frac1{\pi(x)}\sum_{p\le x,\ p\nmid d\ell}X_{d,\ell}(p)^2=\frac1{16}\sum_j\kappa_j^2 .
+\end{gather*}
+\end{theorem}
+
+\begin{proof}
+The first formula is \eqref{eq:Cgeneral} with $r=1$. Expanding the square and applying \ref{F:RS} gives the limits. By strong
+multiplicity one, distinct good-prime eigensystems correspond to non-isomorphic automorphic representations. Finitely many
+primes do not affect the limits.
+\end{proof}
+
+\begin{corollary}[Galois orbits]\label{cor:trace}
+Let $f$ be a normalized newform whose coefficient field $F$ is totally real, and suppose that its conjugates $f^\sigma$ have
+pairwise distinct good-prime eigensystems. If $G_{d,\ell}=\Tr_{F/\Q}(\mu f)=\sum_\sigma\sigma(\mu)f^\sigma$ for some $\mu\in F$, then the
+prime variance of $X_{d,\ell}$ is $\frac1{16}\Tr_{F/\Q}(\mu^2)$.
+\end{corollary}
+
+\begin{proposition}\label{prop:57}
+Let $f_b,f_c$ be the newforms \texttt{57.2.a.b} and \texttt{57.2.a.c}. Then
+$\Theta_{19}(\tau)\Theta_{19}(3\tau)=\Eis_{19,3}(\tau)+\frac{16}{15}f_b(\tau)+\frac13f_c(\tau)$, and the prime variance of $X_{19,3}$ is
+$\frac1{16}\bigl((\frac{16}{15})^2+(\frac13)^2\bigr)=\frac{281}{3600}$.
+\end{proposition}
+
+\begin{proof}
+The Sturm bound at level $57$ is $13$. One has
+\[
+  G_{19,3}=\tfrac15\bigl(7q-9q^2+7q^3+9q^4+2q^5-9q^6+16q^7-5q^8+7q^9-14q^{10}-16q^{11}+9q^{12}-22q^{13}\bigr)+O(q^{14}),
+\]
+\begin{align*}
+  f_b&=q-2q^2+q^3+2q^4+q^5-2q^6+3q^7+q^9-2q^{10}-3q^{11}+2q^{12}-6q^{13}+O(q^{14}),\\
+  f_c&=q+q^2+q^3-q^4-2q^5+q^6-3q^8+q^9-2q^{10}-q^{12}+6q^{13}+O(q^{14}).
+\end{align*}
+These agree through $q^{13}$. The forms have $T(2)$-eigenvalues $-2$ and $1$, so \cref{thm:RS} applies.
+\end{proof}
+
+\begin{proposition}\label{prop:86}
+Let $F=\Q(\sqrt5)$, $\beta=(1+\sqrt5)/2$, $\gamma=(7+6\beta)/5$, and let $f$ be the newform \texttt{86.2.a.b}, whose coefficient field is $F$.
+Then
+\[
+  \Theta_{43}(\tau)\Theta_{43}(2\tau)=\Eis_{43,2}(\tau)+\tfrac4{11}\Tr_{F/\Q}\bigl(\gamma f(\tau)\bigr),
+\]
+so for primes $p\nmid86$, $C_{43,2}(p)=\frac{3(p+1)}{22}-\frac12\bigl(1+\leg p{43}\bigr)+\frac1{11}\Tr_{F/\Q}(\gamma a_f(p))$, and the prime variance of
+$X_{43,2}$ is $\frac{58}{605}$.
+\end{proposition}
+
+\begin{proof}
+With $\beta^2=\beta+1$, the series $g=\Tr_{F/\Q}(\gamma f)$ begins
+\begin{align*}
+  g={}&4q+4q^2+5q^3+4q^4-9q^5+5q^6-12q^7+4q^8-3q^9-9q^{10}+4q^{11}+5q^{12}+12q^{13}\\
+  &-12q^{14}-14q^{15}+4q^{16}-5q^{17}-3q^{18}+25q^{19}-9q^{20}-26q^{21}+4q^{22}+O(q^{23}),
+\end{align*}
+and $G_{43,2}=\frac4{11}g+O(q^{23})$. The Sturm bound at level $86$ is $22$. For the variance, apply \cref{cor:trace} with
+$\mu=\frac4{11}\gamma$. Since $\Tr(\gamma)=4$ and $\Nm(\gamma)=\frac{11}5$, we get $\Tr(\gamma^2)=16-\frac{22}5=\frac{58}5$, and
+$\frac1{16}\cdot\frac{16}{121}\cdot\frac{58}5=\frac{58}{605}$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Cuspidal obstructions and prime variances.}\label{tab:examples}
+\begin{tabular}{cccc}
+\toprule
+$(d,\ell)$ & level & $G_{d,\ell}$ & $\lim\frac1{\pi(x)}\sum X_{d,\ell}(p)^2$\\
+\midrule
+$(7,3)$ & $21$ & $\frac12f_{21}$ & $\frac1{64}$\\[0.5ex]
+$(19,2)$ & $38$ & $\frac45f_{38}$ & $\frac1{25}$\\[0.5ex]
+$(19,3)$ & $57$ & $\frac{16}{15}f_b+\frac13f_c$ & $\frac{281}{3600}$\\[0.5ex]
+$(43,2)$ & $86$ & $\frac4{11}\Tr_{\Q(\sqrt5)/\Q}(\gamma f)$ & $\frac{58}{605}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[The level-11 case]
+For $(d,\ell)=(11,2)$ the obstruction vanishes by \cref{thm:classif}, so $X_{11,2,r}\equiv0$. The prime formula \eqref{eq:YS} and the
+prime-power formula of \cref{cor:pp} are the zero-fluctuation end point of the family in \cref{thm:ST}.
+\end{remark}

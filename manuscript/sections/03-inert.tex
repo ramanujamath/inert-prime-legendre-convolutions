@@ -1,0 +1,30 @@
+\section{Inert-prime invariance}\label{sec:inert}
+
+This section uses neither quadratic characters nor modular forms.
+
+\begin{lemma}\label{lem:inert}
+Let $\chi(\ell)=-1$. Then $h_\chi(\ell^r)=1$ for even $r$ and $h_\chi(\ell^r)=0$ for odd $r$. Consequently
+$h_\chi(\ell n)=h_\chi(n/\ell)$ for every $n\ge1$, the right side being $0$ when $\ell\nmid n$.
+\end{lemma}
+
+\begin{proof}
+$h_\chi(\ell^r)=\sum_{j=0}^r(-1)^j$. Write $n=\ell^am$ with $\ell\nmid m$. By multiplicativity both sides equal $h_\chi(m)$ when
+$a$ is odd and $0$ when $a$ is even.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:inert}]
+By \cref{lem:inert},
+\[
+  C_{\chi,\ell}(\ell n)=\sum_{1\le j<n}h_\chi(j)\,h_\chi(\ell(n-j))=\sum_{1\le j<n}h_\chi(j)\,h_\chi\Bigl(\frac{n-j}\ell\Bigr).
+\]
+Only the terms with $n-j=\ell k$, $k\ge1$, survive, so the sum is $\sum_{k\ge1,\ \ell k<n}h_\chi(k)h_\chi(n-\ell k)=C_{\chi,\ell}(n)$.
+Iterate.
+\end{proof}
+
+In particular $C(2^rn)=C(n)$ for all $r\ge0$.
+
+\begin{remark}[Hecke interpretation]
+If $\chi$ is primitive and odd, $h_\chi(n)$ is the $n$-th coefficient of the weight-one Eisenstein series $E_{1,\chi}$,
+whose Hecke eigenvalue at a good prime $\ell$ is $1+\chi(\ell)$. The inert condition says that this eigenvalue vanishes,
+and \cref{lem:inert} is its coefficient form. The proof above needs no parity condition on~$\chi$.
+\end{remark}

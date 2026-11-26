@@ -1,0 +1,20 @@
+\section{Computations}\label{sec:computations}
+
+The finite comparisons used in the Sturm arguments, and many further consistency checks, are reproduced by the programs in
+\texttt{verification/} of the accompanying repository. They compute divisor sums by sieves, theta series of binary forms by
+direct enumeration, and products of series by FFT with an exactness check. No external database is used. The programs
+check:
+\begin{itemize}
+\item \cref{thm:theta} and \cref{thm:all} for all $n\le4\cdot10^5$, \eqref{eq:mult} for all coprime $m,n$ with $mn\le6000$, the zero
+  set, \cref{thm:factor} and its corollaries, and \cref{thm:inert} for $72$ pairs of a character (including complex characters)
+  and an inert prime (\texttt{check\_level11.py});
+\item the numerical value of $b_{11}$, the constants $\frac32$, $\frac{15}{22}$ and $\frac34$, and the Euler factors in
+  \cref{prop:second,thm:moments} (\texttt{check\_level11.py});
+\item the discriminant and the ramification (via Hilbert symbols) for all $204$ pairs with $d<200$, $\ell<60$, the classification in
+  \cref{thm:classif}, the identity $\Phi_{d,\ell}=\Eis_{d,\ell}$ for $(3,2)$ and $(11,2)$, and $U_\ell$-invariance (\texttt{check\_quaternion.py});
+\item the dimensions of $S_2(\G N)$ for $N=21,38,57,86$, and every $q$-expansion and coefficient printed in
+  \cref{sec:fluct}. The decompositions in \cref{prop:57,prop:86} are reconstructed from the Hecke operators $T(2)$ and $T(3)$, and
+  the forms are checked to be normalized Hecke eigenforms over long ranges. The formula for $C_{d,\ell}(p)$ is checked at all good
+  primes $p\le10^6$ (\texttt{check\_fluctuations.py}).
+\end{itemize}
+The identification of the reconstructed eigenforms with the cited LMFDB labels was not checked against the database.

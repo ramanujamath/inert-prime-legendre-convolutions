@@ -1,0 +1,33 @@
+\section{The level-11 theta identity}\label{sec:theta}
+
+\begin{theorem}\label{thm:theta}
+With $\Theta=\Theta_{11}$,
+\begin{equation}\label{eq:thetaid}
+  \Theta(\tau)\Theta(2\tau)=\frac{-E_2(\tau)+2E_2(2\tau)-11E_2(11\tau)+22E_2(22\tau)}{12}=\Eis_{11,2}(\tau).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$\Theta(\tau)$ and $\Theta(2\tau)$ lie in $M_1(\G{22},\chi_{11})$, so the product lies in $M_2(\G{22})$. With
+$\mathcal A(\tau)=2E_2(2\tau)-E_2(\tau)\in M_2(\G2)$, the right side is $\frac1{12}(\mathcal A(\tau)+11\mathcal A(11\tau))\in M_2(\G{22})$.
+By \eqref{eq:theta}, both sides begin $1+2q+2q^2+8q^3+2q^4+12q^5+8q^6+O(q^7)$. The Sturm bound is $6$
+(\ref{F:sturm}).
+\end{proof}
+
+\begin{remark}
+The coefficient formula equivalent to \eqref{eq:thetaid} is the case $(a,\ell)=(3,2)$ of the quaternary representation
+formulas of Ramakrishnan, Sahu and Singh \cite{RSS}. What is new here is the extraction of the character convolution and
+its multiplicative structure. A quaternionic explanation of \eqref{eq:thetaid} is given in \cref{cor:onecl}.
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:all}]
+By \eqref{eq:theta}, the coefficient of $q^n$ ($n\ge1$) on the left of \eqref{eq:thetaid} is
+$2h(n)+2h(n/2)+4C(n)$. Indeed, the cross terms are $4\sum h(a)h(b)$ over $a+2b=n$ with $a,b\ge1$. On the right the
+coefficient is $2D(n)$. Dividing by $2$ gives \eqref{eq:all}. For a prime $p\ne2,11$, $D(p)=p+1$ and $H(p)=h(p)=1+\leg p{11}$.
+\end{proof}
+
+Equivalently, with the Lambert series $\mathcal L_h(q)=\sum h(n)q^n=\sum_r\leg r{11}\frac{q^r}{1-q^r}$ and
+$\mathcal L_\sigma(q)=\sum\sigma(n)q^n$,
+\[
+  \mathcal L_h(q)+\mathcal L_h(q^2)+2\mathcal L_h(q)\mathcal L_h(q^2)=\mathcal L_\sigma(q)-2\mathcal L_\sigma(q^2)+11\mathcal L_\sigma(q^{11})-22\mathcal L_\sigma(q^{22}).
+\]
